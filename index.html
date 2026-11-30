@@ -3,285 +3,130 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SI-ADIWIYATA | Presensi Pegawai & Monitoring Piket Kelas</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <title>SiHijau - Adiwiyata SMAN 27 Garut</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="text-slate-800 antialiased">
+<body>
+  <div class="deco-leaf" style="top:5%; left:6%;">🌿</div>
+  <div class="deco-leaf" style="top:18%; right:8%; animation-delay: 1.5s;">🌱</div>
+  <div class="deco-leaf" style="bottom:12%; left:10%; animation-delay: 3s;">🍃</div>
+  <div class="deco-leaf" style="bottom:20%; right:7%; animation-delay: 2s;">🌻</div>
 
-  <!-- NAVBAR -->
-  <header class="bg-green-700 text-white shadow-md sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-      <div class="flex items-center space-x-3">
-        <div class="bg-white/20 p-2.5 rounded-xl">
-          <i class="fa-solid fa-leaf text-2xl text-green-100"></i>
-        </div>
-        <div>
-          <h1 class="text-lg md:text-xl font-bold leading-tight tracking-tight">SI-ADIWIYATA</h1>
-          <p class="text-xs text-green-100">Presensi Pegawai & Monitoring Piket Kelas</p>
-        </div>
-      </div>
-      <div class="flex items-center gap-2">
-        <button onclick="openConfigModal()" class="bg-green-800/80 hover:bg-green-900 text-xs px-3 py-2 rounded-lg flex items-center gap-1.5 transition" title="Pengaturan URL API">
-          <i class="fa-solid fa-gear"></i> <span class="hidden sm:inline">API URL</span>
-        </button>
-        <button onclick="initApp(true)" class="bg-green-800 hover:bg-green-900 text-xs px-3 py-2 rounded-lg flex items-center gap-1.5 transition">
-          <i class="fa-solid fa-rotate"></i> <span class="hidden sm:inline">Muat Ulang</span>
-        </button>
-      </div>
+  <div class="container">
+    <header>
+      <div class="badge-school">🌿 POKJA ADIWIYATA • SMAN 27 GARUT</div>
+      <h1>SiHijau Presensi & Piket</h1>
+      <p>Gerakan Sekolah Berbudaya Lingkungan — Catat kehadiran & piket kelas dengan ceria!</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tab-emp" onclick="switchTab('emp')">🧑‍🌾 Absensi Pegawai</button>
+      <button class="tab-btn" id="tab-cls" onclick="switchTab('cls')">🏫 Piket Kelas (Class Duty)</button>
     </div>
 
-    <!-- NAVIGATION TABS -->
-    <nav class="bg-white text-slate-600 shadow-sm border-b border-slate-200">
-      <div class="max-w-6xl mx-auto px-4 flex overflow-x-auto">
-        <button onclick="switchTab('pegawai')" id="tab-pegawai" class="tab-btn tab-active py-3.5 px-5 text-sm whitespace-nowrap flex items-center gap-2 transition">
-          <i class="fa-solid fa-user-check"></i> Presensi Pegawai
-        </button>
-        <button onclick="switchTab('piket')" id="tab-piket" class="tab-btn py-3.5 px-5 text-sm whitespace-nowrap flex items-center gap-2 hover:text-green-700 transition">
-          <i class="fa-solid fa-broom"></i> Piket Kelas
-        </button>
-        <button onclick="switchTab('rekap')" id="tab-rekap" class="tab-btn py-3.5 px-5 text-sm whitespace-nowrap flex items-center gap-2 hover:text-green-700 transition">
-          <i class="fa-solid fa-chart-pie"></i> Rekap & Riwayat
-        </button>
-      </div>
-    </nav>
-  </header>
+    <!-- FORM PEGAWAI -->
+    <div class="card" id="panel-emp">
+      <div class="section-title">🌱 Input Kehadiran Pengurus & Petugas</div>
+      <form id="form-emp">
+        <div class="form-group">
+          <label for="emp-date">Tanggal Tugas</label>
+          <input type="date" id="emp-date" required>
+        </div>
+        <div class="form-group">
+          <label for="emp-name">Nama Pegawai / Pengurus</label>
+          <select id="emp-name" required>
+            <option value="">Memuat daftar pegawai...</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="emp-role">Jabatan</label>
+          <input type="text" id="emp-role" readonly placeholder="Otomatis terisi sesuai nama">
+        </div>
+        <div class="form-group">
+          <label>Status Kehadiran</label>
+          <div class="status-pills">
+            <div class="pill-option"><input type="radio" name="emp-status" id="st-hadir" value="HADIR" checked><label for="st-hadir">✅ HADIR</label></div>
+            <div class="pill-option"><input type="radio" name="emp-status" id="st-izin" value="IZIN"><label for="st-izin">📩 IZIN</label></div>
+            <div class="pill-option"><input type="radio" name="emp-status" id="st-sakit" value="SAKIT"><label for="st-sakit">🤒 SAKIT</label></div>
+            <div class="pill-option"><input type="radio" name="emp-status" id="st-alfa" value="ALFA"><label for="st-alfa">⚠️ ALFA</label></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="emp-note">Keterangan (Opsional)</label>
+          <input type="text" id="emp-note" placeholder="Contoh: Piket area bank sampah / kompos">
+        </div>
+        <button type="submit" class="btn-submit" id="btn-emp">Simpan Kehadiran Pegawai 🌿</button>
+      </form>
+    </div>
 
-  <!-- LOADING OVERLAY -->
-  <div id="global-loader" class="fixed inset-0 bg-white/85 backdrop-blur-sm z-50 flex flex-col items-center justify-center">
-    <div class="loader mb-3"></div>
-    <p class="text-sm font-medium text-green-800">Menghubungkan ke database spreadsheet...</p>
+    <!-- FORM PIKET KELAS -->
+    <div class="card hidden" id="panel-cls">
+      <div class="section-title">🧹 Input Kelas Melaksanakan Tugas</div>
+      <form id="form-cls">
+        <div class="form-group">
+          <label for="cls-date">Tanggal Pelaksanaan</label>
+          <input type="date" id="cls-date" required>
+        </div>
+        <div class="form-group">
+          <label for="cls-name">Pilih Kelas</label>
+          <select id="cls-name" required>
+            <option value="">Memuat daftar kelas...</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="cls-area">Zona / Area Tugas Adiwiyata</label>
+          <select id="cls-area" required>
+            <option value="Taman Depan & Gerbang">🌻 Taman Depan & Gerbang</option>
+            <option value="Greenhouse & Pembibitan">🏡 Greenhouse & Pembibitan</option>
+            <option value="Bank Sampah & Pemilahan">♻️ Bank Sampah & Pemilahan</option>
+            <option value="Rumah Kompos & Biopori">🪱 Rumah Kompos & Biopori</option>
+            <option value="Taman Kelas & Selasar">🌿 Taman Kelas & Selasar</option>
+            <option value="Kantin Sehat & Area Cuci Tangan">💧 Kantin Sehat & Area Cuci Tangan</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="cls-status">Status Pelaksanaan</label>
+          <select id="cls-status" required>
+            <option value="TERLAKSANA">🌟 Terlaksana dengan Baik</option>
+            <option value="TERLAKSANA SEBAGIAN">🌤️ Terlaksana Sebagian</option>
+            <option value="TIDAK TERLAKSANA">🌧️ Tidak Terlaksana</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="cls-coord">Nama Perwakilan / KM Kelas (Opsional)</label>
+          <input type="text" id="cls-coord" placeholder="Nama ketua kelas atau koordinator piket">
+        </div>
+        <div class="form-group">
+          <label for="cls-note">Catatan Lapangan (Opsional)</label>
+          <input type="text" id="cls-note" placeholder="Contoh: Berhasil memilah 2 karung botol plastik">
+        </div>
+        <button type="submit" class="btn-submit" id="btn-cls">Simpan Rekap Piket Kelas 🌻</button>
+      </form>
+    </div>
+
+    <!-- REKAP TERBARU -->
+    <div class="card">
+      <div class="section-title" id="recap-title">📋 10 Catatan Absensi Pegawai Terbaru</div>
+      <div class="table-wrap">
+        <table id="recap-table">
+          <thead>
+            <tr id="recap-head">
+              <th>Tanggal</th>
+              <th>Nama</th>
+              <th>Jabatan</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="recap-body">
+            <tr><td colspan="4" style="text-align:center;">Mengambil data dari kebun Adiwiyata... 🌱</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
 
-  <!-- MAIN CONTENT -->
-  <main class="max-w-6xl mx-auto px-4 py-6">
-
-    <!-- ==========================================
-         SECTION 1: PRESENSI PEGAWAI
-         ========================================== -->
-    <section id="view-pegawai" class="space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Form Input -->
-        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200/80 h-fit">
-          <h2 class="text-base font-bold text-slate-800 mb-4 flex items-center gap-2">
-            <i class="fa-solid fa-pen-to-square text-green-600"></i> Input Presensi Pegawai
-          </h2>
-          <form id="form-pegawai" onsubmit="submitAttendance(event)" class="space-y-4">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label>
-              <input type="date" id="pgw-tanggal" required class="form-input">
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Pegawai</label>
-              <select id="pgw-nama" onchange="onSelectEmployee()" required class="form-input">
-                <option value="">-- Pilih Pegawai --</option>
-              </select>
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Jabatan</label>
-              <input type="text" id="pgw-jabatan" readonly placeholder="Otomatis terisi..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-500">
-              <input type="hidden" id="pgw-id">
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Status Kehadiran</label>
-              <select id="pgw-status" required class="form-input"></select>
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan (Opsional)</label>
-              <textarea id="pgw-keterangan" rows="2" placeholder="Catatan tambahan..." class="form-input"></textarea>
-            </div>
-
-            <button type="submit" id="btn-submit-pgw" class="btn-primary w-full">
-              <i class="fa-solid fa-paper-plane"></i> Simpan Presensi
-            </button>
-          </form>
-        </div>
-
-        <!-- Tabel Data Harian -->
-        <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-sm border border-slate-200/80">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
-              <i class="fa-solid fa-list-check text-green-600"></i> Log Presensi Pegawai
-            </h2>
-            <div class="flex items-center gap-2">
-              <input type="date" id="filter-pgw-date" onchange="loadAttendanceRows()" class="px-3 py-1.5 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-green-600 focus:outline-none">
-              <button onclick="clearDateFilter('pgw')" class="text-xs text-slate-500 hover:text-green-700 underline" title="Tampilkan semua tanggal">Semua</button>
-            </div>
-          </div>
-
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="bg-slate-50 border-b border-slate-200 text-xs text-slate-600 uppercase">
-                  <th class="py-3 px-3">Tanggal</th>
-                  <th class="py-3 px-3">Nama</th>
-                  <th class="py-3 px-3">Jabatan</th>
-                  <th class="py-3 px-3">Status</th>
-                  <th class="py-3 px-3">Ket.</th>
-                  <th class="py-3 px-3 text-center">Aksi</th>
-                </tr>
-              </thead>
-              <tbody id="tbody-pegawai" class="divide-y divide-slate-100 text-sm">
-                <tr><td colspan="6" class="py-6 text-center text-slate-400">Memuat data...</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================
-         SECTION 2: MONITORING PIKET KELAS
-         ========================================== -->
-    <section id="view-piket" class="hidden space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Form Piket -->
-        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200/80 h-fit">
-          <h2 class="text-base font-bold text-slate-800 mb-4 flex items-center gap-2">
-            <i class="fa-solid fa-clipboard-check text-green-600"></i> Input Monitoring Piket
-          </h2>
-          <form id="form-piket" onsubmit="submitClassDuty(event)" class="space-y-4">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label>
-              <input type="date" id="pkt-tanggal" required class="form-input">
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Kelas</label>
-              <select id="pkt-kelas" required class="form-input">
-                <option value="">-- Pilih Kelas --</option>
-              </select>
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Kehadiran Piket</label>
-              <select id="pkt-kehadiran" required class="form-input"></select>
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Kondisi Tong Sampah</label>
-              <select id="pkt-kondisi" required class="form-input"></select>
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Respon Petugas Piket</label>
-              <select id="pkt-respon" required class="form-input"></select>
-            </div>
-
-            <button type="submit" id="btn-submit-pkt" class="btn-primary w-full">
-              <i class="fa-solid fa-paper-plane"></i> Simpan Monitoring
-            </button>
-          </form>
-        </div>
-
-        <!-- Tabel Piket -->
-        <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-sm border border-slate-200/80">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
-              <i class="fa-solid fa-school text-green-600"></i> Data Piket Kelas
-            </h2>
-            <div class="flex items-center gap-2">
-              <input type="date" id="filter-pkt-date" onchange="loadClassDutyRows()" class="px-3 py-1.5 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-green-600 focus:outline-none">
-              <button onclick="clearDateFilter('pkt')" class="text-xs text-slate-500 hover:text-green-700 underline">Semua</button>
-            </div>
-          </div>
-
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="bg-slate-50 border-b border-slate-200 text-xs text-slate-600 uppercase">
-                  <th class="py-3 px-3">Tanggal</th>
-                  <th class="py-3 px-3">Kelas</th>
-                  <th class="py-3 px-3">Kehadiran</th>
-                  <th class="py-3 px-3">Tong Sampah</th>
-                  <th class="py-3 px-3">Respon</th>
-                  <th class="py-3 px-3 text-center">Aksi</th>
-                </tr>
-              </thead>
-              <tbody id="tbody-piket" class="divide-y divide-slate-100 text-sm">
-                <tr><td colspan="6" class="py-6 text-center text-slate-400">Memuat data...</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================
-         SECTION 3: REKAPITULASI
-         ========================================== -->
-    <section id="view-rekap" class="hidden space-y-6">
-      <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200/80 flex flex-wrap items-end justify-between gap-4">
-        <div class="flex flex-wrap items-end gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Dari Tanggal</label>
-            <input type="date" id="rekap-start" class="px-3 py-2 border border-slate-300 rounded-lg text-sm">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Sampai Tanggal</label>
-            <input type="date" id="rekap-end" class="px-3 py-2 border border-slate-300 rounded-lg text-sm">
-          </div>
-          <button onclick="loadRecapData()" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition">
-            <i class="fa-solid fa-filter mr-1"></i> Filter
-          </button>
-          <button onclick="loadAllRecap()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-lg text-sm font-medium transition">
-            Semua Periode
-          </button>
-        </div>
-      </div>
-
-      <!-- Statistik Ringkas -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div class="stat-card border-green-500">
-          <p class="text-xs text-slate-500 font-medium">Total Hadir</p>
-          <p id="stat-hadir" class="text-2xl font-bold text-slate-800 mt-1">0</p>
-        </div>
-        <div class="stat-card border-blue-500">
-          <p class="text-xs text-slate-500 font-medium">Total Izin</p>
-          <p id="stat-izin" class="text-2xl font-bold text-slate-800 mt-1">0</p>
-        </div>
-        <div class="stat-card border-amber-500">
-          <p class="text-xs text-slate-500 font-medium">Total Sakit</p>
-          <p id="stat-sakit" class="text-2xl font-bold text-slate-800 mt-1">0</p>
-        </div>
-        <div class="stat-card border-red-500">
-          <p class="text-xs text-slate-500 font-medium">Total Alfa</p>
-          <p id="stat-alfa" class="text-2xl font-bold text-slate-800 mt-1">0</p>
-        </div>
-      </div>
-
-      <!-- Tabel Rekap -->
-      <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200/80">
-        <h3 class="text-base font-bold text-slate-800 mb-4">Rekapitulasi Kehadiran Pegawai</h3>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="bg-slate-50 border-b border-slate-200 text-xs text-slate-600 uppercase">
-                <th class="py-3 px-3">Nama Pegawai</th>
-                <th class="py-3 px-3">Jabatan</th>
-                <th class="py-3 px-3 text-center">Hadir</th>
-                <th class="py-3 px-3 text-center">Izin</th>
-                <th class="py-3 px-3 text-center">Sakit</th>
-                <th class="py-3 px-3 text-center">Alfa</th>
-                <th class="py-3 px-3 text-center">Total</th>
-              </tr>
-            </thead>
-            <tbody id="tbody-rekap-pgw" class="divide-y divide-slate-100 text-sm">
-              <tr><td colspan="7" class="py-6 text-center text-slate-400">Belum ada data rekap.</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
+  <div class="toast" id="toast"></div>
   <script src="script.js"></script>
 </body>
 </html>
