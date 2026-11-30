@@ -3,7 +3,7 @@
  * Ganti DEFAULT_WEB_APP_URL dengan URL Web App (/exec) dari Google Apps Script Anda
  * sebelum di-push ke GitHub Pages / Vercel / Netlify.
  */
-const DEFAULT_WEB_APP_URL = "https://script.google.com/macros/s/GANTI_DENGAN_DEPLOYMENT_ID_ANDA/exec";
+const DEFAULT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxqt6z9TEKB0Lwe-VCNsgCi7eQxcRO7MI4Hj3W1n3-h_Gd8pHo6xrSVwqLmyVhJ6CKffQ/exec";
 
 function getApiUrl() {
   return localStorage.getItem('adiwiyata_api_url') || DEFAULT_WEB_APP_URL;
